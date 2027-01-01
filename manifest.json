@@ -1,0 +1,20 @@
+
+{
+  "name": "Fynelle - Personal Finance Diary",
+  "short_name": "Fynelle",
+  "description": "Aplikasi keuangan pribadi soft pink",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8fa",
+  "theme_color": "#f8dce7",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
