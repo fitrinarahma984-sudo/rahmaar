@@ -1,0 +1,48 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbeaf0"/>
+      <stop offset="100%" stop-color="#eac2d0"/>
+    </linearGradient>
+    <linearGradient id="wallet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffaf7"/>
+      <stop offset="100%" stop-color="#f4dce5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="120" fill="url(#bg)"/>
+
+  <circle cx="90" cy="110" r="8" fill="#fff"/>
+  <circle cx="418" cy="360" r="10" fill="#fff"/>
+  <circle cx="400" cy="110" r="6" fill="#fff"/>
+  <path d="M100 350l7 16 16 7-16 7-7 16-7-16-16-7 16-7z"
+        fill="#fff" opacity=".8"/>
+
+  <rect x="112" y="185" width="288" height="208" rx="45"
+        fill="url(#wallet)" stroke="#bd879d" stroke-width="8"/>
+
+  <path d="M112 230Q112 185 157 185H355Q400 185 400 230"
+        fill="none" stroke="#bd879d" stroke-width="8"/>
+
+  <rect x="305" y="258" width="112" height="83" rx="23"
+        fill="#e8bdcc" stroke="#bd879d" stroke-width="7"/>
+
+  <circle cx="345" cy="299" r="9" fill="#986b7e"/>
+
+  <path d="M256 180C212 145 204 106 233 101
+           C255 98 263 130 256 180Z"
+        fill="#d89db3" stroke="#ad748e" stroke-width="6"/>
+
+  <path d="M256 180C300 145 308 106 279 101
+           C257 98 249 130 256 180Z"
+        fill="#e8b5c7" stroke="#ad748e" stroke-width="6"/>
+
+  <circle cx="256" cy="177" r="17" fill="#bd8298"/>
+
+  <path d="M155 292c-9-12-28-4-25 12 3 14 25 28 25 28s22-14 25-28c3-16-16-24-25-12z"
+        fill="#d99fb4"/>
+
+  <path d="M180 350h82" stroke="#d6a5b6"
+        stroke-width="7" stroke-linecap="round"/>
+</svg>
