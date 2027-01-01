@@ -2,14 +2,14 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8dce7">
-<meta name="description" content="Fynelle - Personal Finance Diary">
-<title>Fynelle | Finance Diary</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8dce7">
+  <meta name="description" content="Fynelle Personal Finance Diary">
+  <title>Fynelle ♡</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
@@ -23,6 +23,7 @@
   </header>
 
   <main id="app-content">
+
     <section id="home" class="page active">
       <p id="today"></p>
       <h2>Welcome back! ♡</h2>
@@ -41,6 +42,7 @@
           <span>Terpakai <b id="weeklySpent">Rp0</b></span>
           <span>Sisa <b id="weeklyRemaining">Rp0</b></span>
         </div>
+        <p id="weeklyCarryInfo"></p>
       </div>
 
       <div class="grid">
@@ -61,78 +63,104 @@
     <section id="budget" class="page">
       <h2>Pembagian Uang ♡</h2>
       <div class="card">
-        <p>Uang yang ingin dibagikan</p>
-        <input id="budgetAmount" type="number" placeholder="Contoh: 250000">
-        <button onclick="distributeMoney()">Bagikan uang</button>
+        <p>Nominal uang yang akan dibagikan</p>
+        <input id="budgetAmount" type="number" min="0" placeholder="Contoh: 250000">
+        <p>Masukkan nominal untuk setiap kategori di bawah.</p>
       </div>
       <div class="card">
-        <h3>Alokasi kategori</h3>
+        <h3>Rincian Pembagian</h3>
         <div id="categoryList"></div>
-        <button class="secondary" onclick="addCategory()">+ Tambah kategori</button>
+        <p id="allocationTotal"></p>
+        <button onclick="distributeMoney()">Simpan Pembagian</button>
+        <button class="secondary" onclick="addCategory()">+ Tambah Kategori</button>
       </div>
     </section>
 
     <section id="transactions" class="page">
       <h2>Catatan Uang ♡</h2>
       <div class="card">
+        <h3>Tambah Transaksi</h3>
         <select id="transactionType">
           <option value="expense">Pengeluaran</option>
           <option value="income">Pemasukan</option>
         </select>
         <input id="transactionName" placeholder="Nama transaksi">
-        <input id="transactionAmount" type="number" placeholder="Nominal">
+        <input id="transactionAmount" type="number" min="1" placeholder="Nominal Rupiah">
         <select id="transactionCategory"></select>
         <select id="transactionWallet">
-          <option>SeaBank</option>
-          <option>DANA</option>
-          <option>Cash</option>
+          <option value="SeaBank">SeaBank</option>
+          <option value="DANA">DANA</option>
+          <option value="Cash">Cash</option>
         </select>
-        <button onclick="addTransaction()">Simpan transaksi</button>
+        <button onclick="addTransaction()">+ Simpan Transaksi</button>
       </div>
-      <div id="transactionList"></div>
+      <div class="card">
+        <h3>Riwayat Transaksi</h3>
+        <select id="transactionFilter" onchange="renderTransactions()">
+          <option value="all">Semua</option>
+          <option value="income">Pemasukan</option>
+          <option value="expense">Pengeluaran</option>
+        </select>
+        <div id="transactionList"></div>
+      </div>
     </section>
 
     <section id="savings" class="page">
       <h2>Tabungan ♡</h2>
       <div class="card">
+        <h3>Buat Target Tabungan</h3>
         <input id="savingName" placeholder="Nama tabungan">
-        <input id="savingTarget" type="number" placeholder="Target nominal">
-        <input id="savingAmount" type="number" placeholder="Nominal terkumpul">
-        <button onclick="addSaving()">Tambah tabungan</button>
+        <input id="savingTarget" type="number" min="1" placeholder="Target nominal">
+        <input id="savingAmount" type="number" min="0" placeholder="Nominal terkumpul">
+        <button onclick="addSaving()">+ Tambah Tabungan</button>
       </div>
       <div id="savingList"></div>
     </section>
 
     <section id="more" class="page">
       <h2>Lainnya ♡</h2>
+
       <div class="card">
-        <h3>Dompet</h3>
+        <h3>Dompet & Saldo</h3>
         <div id="walletList"></div>
       </div>
+
       <div class="card">
         <h3>Wishlist</h3>
         <input id="wishName" placeholder="Nama barang impian">
-        <input id="wishPrice" type="number" placeholder="Harga">
-        <button onclick="addWish()">Tambah wishlist</button>
+        <input id="wishPrice" type="number" min="1" placeholder="Harga">
+        <button onclick="addWish()">+ Tambah Wishlist</button>
         <div id="wishList"></div>
       </div>
+
       <div class="card">
-        <h3>Data aplikasi</h3>
-        <button class="secondary" onclick="exportData()">Backup data</button>
-        <button class="danger" onclick="resetData()">Hapus semua data</button>
+        <h3>Pengaturan Data</h3>
+        <button class="secondary" onclick="exportData()">Unduh Backup</button>
+        <button class="secondary" onclick="document.getElementById('backupFile').click()">Pulihkan Data</button>
+        <input id="backupFile" type="file" accept=".json,application/json" hidden onchange="importData(event)">
+        <button class="danger" onclick="resetData()">Hapus Semua Data</button>
       </div>
     </section>
+
   </main>
 
   <nav class="bottom-nav">
     <button onclick="showPage('home')">⌂<small>Home</small></button>
     <button onclick="showPage('budget')">♡<small>Pembagian</small></button>
-    <button onclick="showPage('transactions')">＋<small>Catatan</small></button>
+    <button onclick="showPage('transactions')">▤<small>Catatan</small></button>
     <button onclick="showPage('savings')">♧<small>Tabungan</small></button>
     <button onclick="showPage('more')">•••<small>Lainnya</small></button>
   </nav>
 </div>
 
-<script src="script.js"></script>
+<script src="./script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Service Worker:", error));
+  });
+}
+</script>
 </body>
 </html>
